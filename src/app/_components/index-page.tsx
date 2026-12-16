@@ -6,7 +6,7 @@ import { Footer } from "@/app/_components/footer";
 import { QuestionnaireSection } from "@/app/_components/questionnaire-section";
 import { FeedbackSection } from "@/app/_components/feedback-section";
 import { Language, useLanguage } from "@/contexts/language-context";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { films } from "@/lib/zwischenwelt";
@@ -22,43 +22,15 @@ function SeriesTitle() {
 }
 
 function SeriesHero({ zh }: { zh: boolean }) {
-  const [index, setIndex] = useState(0);
-  const film = films[index];
-  const programme = zh ? "/zh/zwischenwelt" : "/zwischenwelt";
-
   return (
     <section className={styles.hero}>
-      <div className={styles.stage}>
-        <Image fill priority unoptimized src={`/assets/zwischenwelt/${film.id}.webp`} alt="" className={styles.still} />
-        <div className={styles.copy}>
-          <SeriesTitle />
-          <p className={styles.date}>
-            {zh ? "2027 年 1 月 7–31 日" : "7–31 January 2027"} <i>{zh ? "慕尼黑" : "Munich"}</i>
-          </p>
-          <p className={styles.venues}>LMU München &amp; Werkstattkino</p>
-          <Link className={styles.cta} href={programme}>
-            {zh ? "放映时间与购票" : "Programme & tickets"} <span aria-hidden>↗</span>
-          </Link>
-        </div>
-        <div className={styles.caption}>
-          <Link href={`${programme}#${film.id}`} aria-live="polite">
-            <span>{film.titleZh}</span> <i>{film.title}</i>
-          </Link>
-          <div className={styles.controls}>
-            <button aria-label={zh ? "上一部" : "Previous film"} onClick={() => setIndex((index + films.length - 1) % films.length)}>←</button>
-            <button aria-label={zh ? "下一部" : "Next film"} onClick={() => setIndex((index + 1) % films.length)}>→</button>
-          </div>
-        </div>
-      </div>
-      <div className={styles.strip} role="group" aria-label={zh ? "选片" : "Select a film"}>
-        {films.map((entry, position) => (
-          <button key={entry.id} aria-pressed={index === position}
-            onClick={() => setIndex(position)} aria-label={zh ? entry.titleZh : entry.title}>
-            <Image width={400} height={225} sizes="16vw" src={`/assets/zwischenwelt/${entry.id}.webp`} alt="" />
-            <span>{zh ? entry.titleZh : entry.title}</span>
-          </button>
-        ))}
-      </div>
+      <SeriesTitle />
+      <p className={styles.date}>
+        {zh ? "2027 年 1 月 7–31 日 · 慕尼黑" : "7–31 January 2027 · Munich"}
+      </p>
+      <Link className={styles.cta} href={zh ? "/zh/zwischenwelt" : "/zwischenwelt"}>
+        {zh ? "放映时间与购票" : "Programme & tickets"} <span aria-hidden>→</span>
+      </Link>
     </section>
   );
 }
@@ -136,10 +108,15 @@ export function SharedIndexPage({ targetLanguage, programme = false }: { targetL
         {programme ? <Programme language={targetLanguage} /> : (
           <>
             <SeriesHero zh={targetLanguage === "zh"} />
-            <Container className="my-16 grid md:grid-cols-2 gap-16">
-              <QuestionnaireSection />
-              <FeedbackSection />
-            </Container>
+            <details>
+              <summary className="cursor-pointer py-5 text-center">
+                {targetLanguage === "zh" ? "问卷与反馈" : "Survey & feedback"}
+              </summary>
+              <Container className="my-12 grid md:grid-cols-2 gap-12">
+                <QuestionnaireSection />
+                <FeedbackSection />
+              </Container>
+            </details>
           </>
         )}
       </main>

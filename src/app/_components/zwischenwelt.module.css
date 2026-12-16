@@ -1,150 +1,43 @@
 .hero, .programme {
-  background: linear-gradient(#10192199, #191f23e6), url(/assets/zwischenwelt/forest.webp) center / cover;
   color: #fff3df;
   font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
 }
 
 .hero {
-  background: #130f0e;
-  --gutter: 5vw;
-}
-
-.stage {
-  position: relative;
-  isolation: isolate;
-  min-height: max(540px, 100svh - 13vw - 3rem);
+  background: linear-gradient(#22283166, transparent 30%, #1c202935),
+    #515459 url(/assets/zwischenwelt/forest.webp) center 38% / cover;
+  text-shadow: 0 1px 5px #17191f80;
+  min-height: 100svh;
+  padding: 6rem 5vw 4rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 6rem var(--gutter) 5rem;
-  background: linear-gradient(115deg, #2d1714ed, #351815af), url(/assets/zwischenwelt/forest.webp) center / cover;
+  justify-content: center;
+  text-align: center;
 }
 
-.stage .still {
-  z-index: -2;
-  width: 72% !important;
-  margin-left: auto;
-  object-fit: cover;
-  mask-image: linear-gradient(to right, transparent, #0005 26%, black 47%);
-}
-
-.stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(#0b0707b8, transparent 24%, transparent 64%, #130f0e);
-}
-
-.copy {
-  width: min(45vw, 720px);
-  text-shadow: 0 1px 9px #1119;
-}
-
-.copy h1, .header h1 {
-  margin-inline: -2%;
+.hero h1 {
+  width: min(100%, 798px);
+  filter: drop-shadow(0 2px 6px #19142055);
 }
 
 .date {
-  margin: 1.5rem 0 .45rem;
-  font-size: clamp(1.35rem, 2.15vw, 2.5rem);
-  line-height: 1.2;
-}
-
-.date i::before {
-  content: " / ";
-  color: #ee9677;
-  margin-inline: .18em;
-}
-
-.venues {
-  font-size: clamp(1rem, 1.25vw, 1.4rem);
-  color: #e4cebc;
+  margin-top: clamp(1rem, 3vw, 2rem);
+  font-size: clamp(1.2rem, 2vw, 1.85rem);
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
-  gap: 2rem;
-  margin-top: 2.2rem;
-  padding: .8rem 1.4rem;
-  font: 500 1rem system-ui, sans-serif;
-  text-shadow: none;
-  background: #f3e5cf;
-  color: #24100e;
+  gap: 1.75rem;
+  margin-top: clamp(2rem, 6svh, 4rem);
+  padding: .5rem 0;
+  font-size: 1.25rem;
+  border-bottom: 1px solid;
 }
 
 .cta:hover {
-  background: white;
-}
-
-.caption {
-  position: absolute;
-  inset: auto var(--gutter) 1.75rem;
-  display: flex;
-  justify-content: flex-end;
-  gap: 1.5rem;
-  align-items: center;
-  font-size: clamp(1.25rem, 1.7vw, 2rem);
-}
-
-.caption a:hover {
-  text-decoration: underline;
-}
-
-.caption span {
-  font-size: .85em;
-  letter-spacing: .12em;
-  margin-right: .4em;
-}
-
-.controls {
-  display: flex;
-  font: 1.65rem system-ui, sans-serif;
-}
-
-.controls button {
-  width: 46px;
-  height: 46px;
-}
-
-.controls button:hover {
-  color: #ee9677;
-}
-
-.strip {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1vw;
-  padding: 0 var(--gutter) 2rem;
-}
-
-.strip button {
-  text-align: left;
-  min-width: 0;
-}
-
-.strip img {
-  width: 100%;
-  height: 7.8vw;
-  object-fit: cover;
-  opacity: .63;
-  transition: opacity .25s;
-}
-
-.strip button:hover img, .strip [aria-pressed="true"] img {
-  opacity: 1;
-}
-
-.strip span {
-  display: block;
-  padding-top: .6rem;
-  font-size: clamp(.9rem, 1.25vw, 1.5rem);
-  border-top: 2px solid transparent;
-}
-
-.strip [aria-pressed="true"] span {
-  border-color: #ef916b;
-  color: #ffc2a3;
+  color: white;
 }
 
 .film img {
@@ -157,6 +50,10 @@
   padding: 8rem 0 6rem;
   background: linear-gradient(#10192199, #1a232a 100vh),
     #1a232a url(/assets/zwischenwelt/forest.webp) center top / max(100%, 71vh) auto no-repeat;
+}
+
+.header h1 {
+  margin-inline: -2%;
 }
 
 .header {
@@ -212,55 +109,6 @@
 }
 
 @media (max-width: 767px) {
-  .stage {
-    min-height: auto;
-    padding: clamp(285px, 44svh, 480px) var(--gutter) 0;
-    display: block;
-  }
-
-  .stage .still {
-    width: 100% !important;
-    height: clamp(320px, 50svh, 530px) !important;
-    mask-image: linear-gradient(black 68%, transparent);
-  }
-
-  .copy {
-    width: 100%;
-  }
-
-  .copy h1 {
-    max-width: 440px;
-  }
-
-  .date {
-    margin-top: .75rem;
-  }
-
-  .cta {
-    margin-top: 1.25rem;
-  }
-
-  .caption {
-    position: static;
-    justify-content: space-between;
-    padding: 1.75rem 0 1rem;
-    gap: .5rem;
-    font-size: 1.1rem;
-  }
-
-  .caption span {
-    display: block;
-  }
-
-  .strip img {
-    height: max(44px, 10vw);
-  }
-
-  .strip span {
-    font-size: 0;
-    padding: 0;
-  }
-
   .header {
     grid-template-columns: 1fr;
     gap: 2rem;
