@@ -32,15 +32,15 @@ export default function Team() {
                         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 not-prose">
                             {teamMembers.map((member, index) => (
                                 <div key={index} className="text-center">
-                                    <div className="relative w-48 h-48 md:w-44 md:h-44 mx-auto mb-4">
+                                    <div className="relative w-48 h-48 md:w-44 md:h-44 mx-auto mb-4 rounded-full overflow-hidden">
                                         <div className="w-full h-full rounded-full p-1">
                                             <div className="w-full h-full rounded-full overflow-hidden ">
                                                 <Image
                                                     src={member.photo}
                                                     alt={member.name}
                                                     fill
-                                                    className="object-cover rounded-full"
-                                                    style={{ objectPosition: 'center' }}
+                                                    className="object-cover"
+                                                    style={member.photoStyle}
                                                 />
                                             </div>
                                         </div>

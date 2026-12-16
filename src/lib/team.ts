@@ -73,18 +73,21 @@ export const teamMembers = [
         nameZh: "KK",
         title: "Programs Coordinator",
         photo: "/assets/team/KK.jpeg",
+        photoStyle: { objectPosition: "left", transformOrigin: "left", transform: "scale(1.65)" },
     },
     {
         name: "Sitong Liu",
         nameZh: "Sitong Liu",
         title: "Programs Coordinator",
         photo: "/assets/team/Sitong Liu.JPG",
+        photoStyle: { transform: "scale(1.15)" },
     },
     {
         name: "Xiaodi",
         nameZh: "Xiaodi",
         title: "Programs Coordinator",
         photo: "/assets/team/Xiaodi.JPG",
+        photoStyle: { objectPosition: "center 30%", transformOrigin: "right", transform: "scale(1.1)" },
     },
 
 ];
