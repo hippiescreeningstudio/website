@@ -136,13 +136,6 @@ export function SharedIndexPage({ targetLanguage, programme = false }: { targetL
         {programme ? <Programme language={targetLanguage} /> : (
           <>
             <SeriesHero zh={targetLanguage === "zh"} />
-            <Container>
-              <p className={styles.club}>
-                {targetLanguage === "zh"
-                  ? "嬉皮放映室是慕尼黑的非营利电影社团，专注于亚洲独立电影与艺术电影放映。"
-                  : "Hippie Screening Studio is a non-profit film club in Munich for independent Asian cinema."}
-              </p>
-            </Container>
             <Container className="my-16 grid md:grid-cols-2 gap-16">
               <QuestionnaireSection />
               <FeedbackSection />
