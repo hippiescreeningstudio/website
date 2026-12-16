@@ -47,9 +47,9 @@ function Programme({ language }: { language: Language }) {
         <header className={styles.header}>
           <div>
             <SeriesTitle />
-            <p className="text-2xl mt-4">{zh ? "2027 年 1 月 7–31 日 · 慕尼黑" : "7–31 January 2027 · Munich"}</p>
+            <p className="text-lg md:text-2xl mt-4">{zh ? "2027 年 1 月 7–31 日 · 慕尼黑" : "7–31 January 2027 · Munich"}</p>
           </div>
-          <p className="text-xl leading-relaxed">
+          <p className="text-base md:text-xl leading-relaxed">
             {zh
               ? "一场跨越海洋的巡演，一次台风前的寻父之旅，一个重返童年的拉萨之夜。六部华语电影，在故乡与远方、记忆与现实之间，寻找那些正在消逝或刚刚成形的世界。"
               : "A dance troupe crosses an ocean. A bride searches for her father before a typhoon. A filmmaker returns to Lhasa to reconstruct a childhood. Six films from the Chinese-speaking world trace the distance between the places we remember and the ones we return to."}
@@ -64,22 +64,22 @@ function Programme({ language }: { language: Language }) {
             <Image src="/assets/zwischenwelt/dissidents.svg" alt="The Dissidents" width={116} height={32} />
           </a>
         </div>
-        <h2 className="text-3xl md:text-5xl">{zh ? "放映时间与购票" : "Programme & tickets"}</h2>
-        <p className="my-5 font-sans">
-          {zh ? "慕尼黑当地时间 · 原声英文字幕 · 无映前广告，请准时入场。" : "Munich local time · Original audio with English subtitles · No ads before screenings. Please arrive on time."}
+        <h2 className="text-2xl md:text-5xl">{zh ? "放映时间与购票" : "Programme & tickets"}</h2>
+        <p className="my-3 md:my-5 font-sans text-sm md:text-base">
+          {zh ? "原声英文字幕 · 无映前广告" : <>Original audio with English subtitles · <span className="inline-block">No ads before screenings</span></>}
         </p>
         <div className="grid md:grid-cols-2 gap-x-12 gap-y-16">
           {films.map(film => (
             <section key={film.id} id={film.id} className={styles.film}>
               <Image width={1440} height={810} src={film.image} alt="" sizes="(min-width: 768px) 45vw, 100vw" />
-              <h3 className="text-3xl mt-5">
-                {zh ? film.titleZh : film.title} <span className="text-xl opacity-80">{zh ? film.title : film.titleZh}</span>
+              <h3 className="text-2xl md:text-3xl mt-5">
+                {zh ? film.titleZh : film.title} <span className="text-base md:text-xl opacity-80">{zh ? film.title : film.titleZh}</span>
               </h3>
               <p className="font-sans text-sm mt-2">
                 {zh ? film.directorZh : film.director} · {film.year} · {film.minutes} {zh ? "分钟" : "min"}
                 {film.id === "linka" && (zh ? " · 德国首映" : " · German premiere")}
               </p>
-              <p className="text-lg my-5 flex-1">{film[language]}</p>
+              <p className="text-base md:text-lg my-5 flex-1">{film[language]}</p>
               {film.shows.map(show => (
                 <a className={styles.show} key={show.luma} href={`https://luma.com/${show.luma}`}>
                   <time>{date.format(Date.UTC(2027, 0, show.day))} · {show.time}</time>
