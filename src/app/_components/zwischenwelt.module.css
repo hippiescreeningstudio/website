@@ -54,10 +54,20 @@
   position: relative;
   aspect-ratio: 1;
   container-type: inline-size;
+  overflow: hidden;
 }
 
 .posters img {
   object-fit: cover;
+}
+
+.posters a[href$="#linka"] img {
+  object-position: right;
+}
+
+.posters a[href$="#fire"] img {
+  transform: scale(1.45);
+  transform-origin: 28% 50%;
 }
 
 .posters a > span {

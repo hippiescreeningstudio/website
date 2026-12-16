@@ -1,6 +1,7 @@
 export const films = [
   {
     id: "sunrise",
+    image: "/assets/zwischenwelt/sunrise.webp",
     title: "All Quiet at Sunrise",
     titleZh: "世界日出时",
     director: "Zhu Xin",
@@ -16,7 +17,7 @@ export const films = [
   },
   {
     id: "fire",
-    titleImage: "/assets/zwischenwelt/fire-title.jpg",
+    image: "/assets/zwischenwelt/fire-still.webp",
     title: "A Story About Fire",
     titleZh: "燃比娃",
     director: "Li Wenyu",
@@ -32,6 +33,7 @@ export const films = [
   },
   {
     id: "chinatown",
+    image: "/assets/zwischenwelt/chinatown.webp",
     title: "Chinatown Cha-Cha",
     titleZh: "女人世界",
     director: "Luka Yuanyuan Yang",
@@ -47,6 +49,7 @@ export const films = [
   },
   {
     id: "borrowed",
+    image: "/assets/zwischenwelt/borrowed-still.webp",
     title: "Borrowed Time",
     titleZh: "人海同游",
     director: "Jie Cai",
@@ -62,6 +65,7 @@ export const films = [
   },
   {
     id: "shot",
+    image: "/assets/zwischenwelt/shot.webp",
     title: "A Long Shot",
     titleZh: "老枪",
     director: "Gao Peng",
@@ -77,6 +81,7 @@ export const films = [
   },
   {
     id: "linka",
+    image: "/assets/zwischenwelt/linka-still.webp",
     title: "Linka Linka",
     titleZh: "一个夜晚与三个夏天",
     director: "Kangdrun",

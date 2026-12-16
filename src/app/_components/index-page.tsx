@@ -71,7 +71,7 @@ function Programme({ language }: { language: Language }) {
         <div className="grid md:grid-cols-2 gap-x-12 gap-y-16">
           {films.map(film => (
             <section key={film.id} id={film.id} className={styles.film}>
-              <Image width={1440} height={810} src={`/assets/zwischenwelt/${film.id}.webp`} alt="" sizes="(min-width: 768px) 45vw, 100vw" />
+              <Image width={1440} height={810} src={film.image} alt="" sizes="(min-width: 768px) 45vw, 100vw" />
               <h3 className="text-3xl mt-5">
                 {zh ? film.titleZh : film.title} <span className="text-xl opacity-80">{zh ? film.title : film.titleZh}</span>
               </h3>
@@ -111,7 +111,7 @@ export function SharedIndexPage({ targetLanguage, programme = false }: { targetL
             <div className={styles.posters}>
               {films.map(film => (
                 <Link key={film.id} href={`${targetLanguage === "zh" ? "/zh" : ""}/zwischenwelt#${film.id}`}>
-                  <Image fill src={film.titleImage ?? `/assets/zwischenwelt/${film.id}.webp`} alt=""
+                  <Image fill src={film.image} alt=""
                     sizes="(max-width: 767px) 80vw, (max-width: 1250px) 55vw, 680px" />
                   <span>
                     <span lang="zh">{film.titleZh}</span>
