@@ -108,6 +108,15 @@ export function SharedIndexPage({ targetLanguage, programme = false }: { targetL
         {programme ? <Programme language={targetLanguage} /> : (
           <>
             <SeriesHero zh={targetLanguage === "zh"} />
+            <div className={styles.posters}>
+              {films.map(film => (
+                <Link key={film.id} href={`${targetLanguage === "zh" ? "/zh" : ""}/zwischenwelt#${film.id}`}>
+                  <Image width={960} height={960} src={`/assets/zwischenwelt/${film.id}-poster.webp`}
+                    sizes="(max-width: 767px) 45vw, (max-width: 1250px) 30vw, 375px"
+                    alt={targetLanguage === "zh" ? film.titleZh : film.title} />
+                </Link>
+              ))}
+            </div>
             <details>
               <summary className="cursor-pointer py-5 text-center">
                 {targetLanguage === "zh" ? "问卷与反馈" : "Survey & feedback"}

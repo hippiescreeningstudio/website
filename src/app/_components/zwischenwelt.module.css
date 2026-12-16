@@ -40,6 +40,21 @@
   color: white;
 }
 
+.posters {
+  max-width: 1140px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 2rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(.65rem, 1.5vw, 1.5rem);
+}
+
+.posters a:hover, .posters a:focus-visible {
+  outline: 2px solid #fff3df;
+  outline-offset: 3px;
+}
+
 .film img {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -109,6 +124,10 @@
 }
 
 @media (max-width: 767px) {
+  .posters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .header {
     grid-template-columns: 1fr;
     gap: 2rem;
