@@ -8,13 +8,21 @@
     #515459 url(/assets/zwischenwelt/forest.webp) center 38% / cover;
   text-shadow: 0 1px 5px #17191f80;
   min-height: 100vh;
-  min-height: 100dvh;
   padding: 6rem 5vw 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+/* Extend the artwork behind translucent mobile toolbars without shifting the title. */
+@media (pointer: coarse) {
+  .hero {
+    --toolbar-space: 7rem;
+    min-height: max(100lvh, 100svh + var(--toolbar-space));
+    padding-bottom: calc(4rem + var(--toolbar-space));
+  }
 }
 
 .hero h1 {
