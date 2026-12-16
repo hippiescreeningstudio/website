@@ -16,6 +16,7 @@ export const films = [
   },
   {
     id: "fire",
+    titleImage: "/assets/zwischenwelt/fire-title.jpg",
     title: "A Story About Fire",
     titleZh: "燃比娃",
     director: "Li Wenyu",

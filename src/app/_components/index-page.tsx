@@ -111,7 +111,7 @@ export function SharedIndexPage({ targetLanguage, programme = false }: { targetL
             <div className={styles.posters}>
               {films.map(film => (
                 <Link key={film.id} href={`${targetLanguage === "zh" ? "/zh" : ""}/zwischenwelt#${film.id}`}>
-                  <Image fill src={`/assets/zwischenwelt/${film.id}.webp`} alt=""
+                  <Image fill src={film.titleImage ?? `/assets/zwischenwelt/${film.id}.webp`} alt=""
                     sizes="(max-width: 767px) 80vw, (max-width: 1250px) 55vw, 680px" />
                   <span>
                     <span lang="zh">{film.titleZh}</span>
