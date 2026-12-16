@@ -50,6 +50,34 @@
   gap: clamp(.65rem, 1.5vw, 1.5rem);
 }
 
+.posters a {
+  position: relative;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.posters img {
+  object-fit: cover;
+}
+
+.posters a > span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 26% 3% 7%;
+  background: linear-gradient(transparent, #100e0cd9);
+  color: #fff3df;
+  text-align: center;
+  text-shadow: 0 1px 5px #000;
+  font: clamp(12px, 8cqw, 24px)/1.35 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  letter-spacing: .08em;
+}
+
+.posters i {
+  display: block;
+  font-size: min(8.6cqw, 28px);
+  letter-spacing: normal;
+}
+
 .posters a:hover, .posters a:focus-visible {
   outline: 2px solid #fff3df;
   outline-offset: 3px;
