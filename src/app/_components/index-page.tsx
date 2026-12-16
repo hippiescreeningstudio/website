@@ -15,7 +15,7 @@ import styles from "./zwischenwelt.module.css";
 function SeriesTitle() {
   return (
     <h1>
-      <Image priority width={798} height={266} src="/assets/zwischenwelt/title.png"
+      <Image priority unoptimized width={798} height={266} src="/assets/zwischenwelt/title.png"
         alt="Zwischenwelt · 世界之间 · Chinesische Filmreihe 中国电影选映" />
     </h1>
   );
@@ -28,23 +28,36 @@ function SeriesHero({ zh }: { zh: boolean }) {
 
   return (
     <section className={styles.hero}>
-      <Image fill priority src={`/assets/zwischenwelt/${film.id}.webp`} alt="" className={styles.still} />
-      <div className={styles.copy}>
-        <SeriesTitle />
-        <p className="text-xl md:text-3xl mt-4">
-          {zh ? "2027 年 1 月 7–31 日 · 慕尼黑" : "7–31 January 2027 · Munich"}
-        </p>
-        <p className="mt-2 text-lg">{zh ? "六部华语电影 · 十二场放映" : "Six films · Twelve screenings"}</p>
-        <Link className={styles.cta} href={programme}>
-          {zh ? "放映时间与购票" : "Programme & tickets"} <span aria-hidden>→</span>
-        </Link>
+      <div className={styles.stage}>
+        <Image fill priority unoptimized src={`/assets/zwischenwelt/${film.id}.webp`} alt="" className={styles.still} />
+        <div className={styles.copy}>
+          <SeriesTitle />
+          <p className={styles.date}>
+            {zh ? "2027 年 1 月 7–31 日" : "7–31 January 2027"} <i>{zh ? "慕尼黑" : "Munich"}</i>
+          </p>
+          <p className={styles.venues}>LMU München &amp; Werkstattkino</p>
+          <Link className={styles.cta} href={programme}>
+            {zh ? "放映时间与购票" : "Programme & tickets"} <span aria-hidden>↗</span>
+          </Link>
+        </div>
+        <div className={styles.caption}>
+          <Link href={`${programme}#${film.id}`} aria-live="polite">
+            <span>{film.titleZh}</span> <i>{film.title}</i>
+          </Link>
+          <div className={styles.controls}>
+            <button aria-label={zh ? "上一部" : "Previous film"} onClick={() => setIndex((index + films.length - 1) % films.length)}>←</button>
+            <button aria-label={zh ? "下一部" : "Next film"} onClick={() => setIndex((index + 1) % films.length)}>→</button>
+          </div>
+        </div>
       </div>
-      <div className={styles.controls}>
-        <button aria-label={zh ? "上一部" : "Previous film"} onClick={() => setIndex((index + films.length - 1) % films.length)}>←</button>
-        <Link href={`${programme}#${film.id}`} aria-live="polite" className="text-center hover:underline">
-          {film.titleZh} <i className="block sm:inline">{film.title}</i>
-        </Link>
-        <button aria-label={zh ? "下一部" : "Next film"} onClick={() => setIndex((index + 1) % films.length)}>→</button>
+      <div className={styles.strip} role="group" aria-label={zh ? "选片" : "Select a film"}>
+        {films.map((entry, position) => (
+          <button key={entry.id} aria-pressed={index === position}
+            onClick={() => setIndex(position)} aria-label={zh ? entry.titleZh : entry.title}>
+            <Image width={400} height={225} sizes="16vw" src={`/assets/zwischenwelt/${entry.id}.webp`} alt="" />
+            <span>{zh ? entry.titleZh : entry.title}</span>
+          </button>
+        ))}
       </div>
     </section>
   );
@@ -70,6 +83,15 @@ function Programme({ language }: { language: Language }) {
               : "A dance troupe crosses an ocean. A bride searches for her father before a typhoon. A filmmaker returns to Lhasa to reconstruct a childhood. Six films from the Chinese-speaking world trace the distance between the places we remember and the ones we return to."}
           </p>
         </header>
+        <div className={styles.partners}>
+          <span>{zh ? "联合策划" : "In collaboration with"}</span>
+          <a href="https://luma.com/user/yuanwangWEH">
+            <Image unoptimized src="/assets/zwischenwelt/weh.png" alt="WEH" width={80} height={37} />
+          </a>
+          <a href="https://thedissidents.net/chs/">
+            <Image src="/assets/zwischenwelt/dissidents.svg" alt="The Dissidents" width={116} height={32} />
+          </a>
+        </div>
         <h2 className="text-3xl md:text-5xl">{zh ? "放映时间与购票" : "Programme & tickets"}</h2>
         <p className="my-5 font-sans">
           {zh ? "慕尼黑当地时间 · 原声英文字幕 · 无映前广告，请准时入场。" : "Munich local time · Original audio with English subtitles · No ads before screenings. Please arrive on time."}
@@ -77,7 +99,7 @@ function Programme({ language }: { language: Language }) {
         <div className="grid md:grid-cols-2 gap-x-12 gap-y-16">
           {films.map(film => (
             <section key={film.id} id={film.id} className={styles.film}>
-              <Image width={1440} height={896} src={`/assets/zwischenwelt/${film.id}.webp`} alt="" sizes="(min-width: 768px) 45vw, 100vw" />
+              <Image width={1440} height={810} src={`/assets/zwischenwelt/${film.id}.webp`} alt="" sizes="(min-width: 768px) 45vw, 100vw" />
               <h3 className="text-3xl mt-5">
                 {zh ? film.titleZh : film.title} <span className="text-xl opacity-80">{zh ? film.title : film.titleZh}</span>
               </h3>
@@ -114,6 +136,13 @@ export function SharedIndexPage({ targetLanguage, programme = false }: { targetL
         {programme ? <Programme language={targetLanguage} /> : (
           <>
             <SeriesHero zh={targetLanguage === "zh"} />
+            <Container>
+              <p className={styles.club}>
+                {targetLanguage === "zh"
+                  ? "嬉皮放映室是慕尼黑的非营利电影社团，专注于亚洲独立电影与艺术电影放映。"
+                  : "Hippie Screening Studio is a non-profit film club in Munich for independent Asian cinema."}
+              </p>
+            </Container>
             <Container className="my-16 grid md:grid-cols-2 gap-16">
               <QuestionnaireSection />
               <FeedbackSection />
