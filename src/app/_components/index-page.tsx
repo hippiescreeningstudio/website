@@ -2,224 +2,126 @@
 
 import Container from "@/app/_components/container";
 import { Intro } from "@/app/_components/navigation";
-import { HeroPostsCarousel } from "@/app/_components/hero-posts-carousel";
 import { Footer } from "@/app/_components/footer";
 import { QuestionnaireSection } from "@/app/_components/questionnaire-section";
 import { FeedbackSection } from "@/app/_components/feedback-section";
-import { useLanguage } from "@/contexts/language-context";
+import { Language, useLanguage } from "@/contexts/language-context";
 import { useEffect, useState } from "react";
-import { Post } from "@/interfaces/post";
+import Link from "next/link";
+import Image from "next/image";
+import { films } from "@/lib/zwischenwelt";
+import styles from "./zwischenwelt.module.css";
 
-function ScreeningTable() {
-  const { language } = useLanguage();
-  const [hoveredButton, setHoveredButton] = useState<number | null>(null);
+function SeriesTitle() {
+  return (
+    <h1>
+      <Image priority width={798} height={266} src="/assets/zwischenwelt/title.png"
+        alt="Zwischenwelt · 世界之间 · Chinesische Filmreihe 中国电影选映" />
+    </h1>
+  );
+}
 
-  // Screening data with poster images and additional metadata
-  type Screening = {
-    id: number;
-    title: string;
-    slug: string;
-    poster: string;
-    duration: string;
-    genre: string;
-    venue: string;
-    time: string;
-    ticketUrl?: string;
-    omeu?: boolean;
-  };
-  const screenings: Screening[] = [
-    {
-      id: 1,
-      title: "Farewell My Concubine 霸王别姬",
-      slug: "farewell_my_concubine",
-      poster: "/assets/blog/farewell_my_concubine/poster.png",
-      duration: "171 min",
-      genre: "1993 · Drama, Romance",
-      venue: "Neues Rottmann Kino",
-      time: "Nov 28, 12:00",
-      omeu: true,
-      ticketUrl: "https://luma.com/qwzaz6zh"
-    },
-  ];
+function SeriesHero({ zh }: { zh: boolean }) {
+  const [index, setIndex] = useState(0);
+  const film = films[index];
+  const programme = zh ? "/zh/zwischenwelt" : "/zwischenwelt";
 
   return (
-    <div className="mb-16">
-      <h2 className="text-2xl font-bold mb-6">
-        {language === "en" ? "Upcoming Screenings" : "即将放映"}
-      </h2>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-        {screenings.map((screening) => (
-          <div key={screening.id} className="flex bg-black shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
-            {/* First Column - Poster */}
-            <div className="flex-shrink-0 w-32 md:w-72 min-h-48 md:h-96">
-              <a href={`${language === "zh" ? "/zh" : ""}/films/${screening.slug}`} className="block h-full">
-                <img
-                  src={screening.poster}
-                  alt={`${screening.title} poster`}
-                  className="w-full h-full object-cover hover:scale-110 transition-all duration-300"
-                />
-              </a>
-            </div>
-            
-            {/* Second Column - Film Information */}
-            <div className="flex-1 p-4 md:p-5 flex flex-col justify-between min-h-48 md:h-96">
-              <div className="flex-1"></div>
-              <div className="space-y-4">
-                {/* Film Title */}
-                <div>
-                  <a 
-                    href={`${language === "zh" ? "/zh" : ""}/films/${screening.slug}`} 
-                    className="text-base md:text-xl font-bold text-white hover:underline transition-colors duration-300 block"
-                  >
-                    {screening.title}
-                  </a>
-                  {/* Duration and Genre */}
-                  <p className="text-xs md:text-base text-gray-200 mt-1">
-                    {screening.omeu ? `${screening.duration} · ${screening.genre}` : `${screening.duration} | ${screening.genre}`}
-                  </p>
-                  {screening.omeu && (
-                    <p className="text-xs md:text-base text-gray-200 mt-1">
-                      <span className="font-bold text-white">OmeU</span>
-                      {language === "en" ? " (with English subtitles)" : "（英文字幕）"}
-                    </p>
-                  )}
-                </div>
-                
-                {/* Venue and Time */}
-                <div>
-                  <p className="text-sm md:text-base text-white font-medium">
-                    {screening.venue}
-                  </p>
-                  <p className="text-sm md:text-base text-white">
-                    {screening.time}
-                  </p>
-                </div>
-                
-                {/* Get Ticket Button */}
-                {screening.ticketUrl && (
-                  <div>
-                    <a
-                      href={screening.ticketUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block text-white font-medium py-2 px-3 md:px-4 rounded-3xl transition-all duration-200 text-xs md:text-sm"
-                      style={{ 
-                        backgroundColor: hoveredButton === screening.id ? '#59b300' : '#008009'
-                      }}
-                      onMouseEnter={() => setHoveredButton(screening.id)}
-                      onMouseLeave={() => setHoveredButton(null)}
-                    >
-                      {language === "en" ? "Get Tickets" : "购票"}
-                    </a>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
+    <section className={styles.hero}>
+      <Image fill priority src={`/assets/zwischenwelt/${film.id}.webp`} alt="" className={styles.still} />
+      <div className={styles.copy}>
+        <SeriesTitle />
+        <p className="text-xl md:text-3xl mt-4">
+          {zh ? "2027 年 1 月 7–31 日 · 慕尼黑" : "7–31 January 2027 · Munich"}
+        </p>
+        <p className="mt-2 text-lg">{zh ? "六部华语电影 · 十二场放映" : "Six films · Twelve screenings"}</p>
+        <Link className={styles.cta} href={programme}>
+          {zh ? "放映时间与购票" : "Programme & tickets"} <span aria-hidden>→</span>
+        </Link>
       </div>
+      <div className={styles.controls}>
+        <button aria-label={zh ? "上一部" : "Previous film"} onClick={() => setIndex((index + films.length - 1) % films.length)}>←</button>
+        <Link href={`${programme}#${film.id}`} aria-live="polite" className="text-center hover:underline">
+          {film.titleZh} <i className="block sm:inline">{film.title}</i>
+        </Link>
+        <button aria-label={zh ? "下一部" : "Next film"} onClick={() => setIndex((index + 1) % films.length)}>→</button>
+      </div>
+    </section>
+  );
+}
+
+function Programme({ language }: { language: Language }) {
+  const zh = language === "zh";
+  const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en-GB", {
+    weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Berlin",
+  });
+
+  return (
+    <div className={styles.programme}>
+      <Container>
+        <header className={styles.header}>
+          <div>
+            <SeriesTitle />
+            <p className="text-2xl mt-4">{zh ? "2027 年 1 月 7–31 日 · 慕尼黑" : "7–31 January 2027 · Munich"}</p>
+          </div>
+          <p className="text-xl leading-relaxed">
+            {zh
+              ? "一场跨越海洋的巡演，一次台风前的寻父之旅，一个重返童年的拉萨之夜。六部华语电影，在故乡与远方、记忆与现实之间，寻找那些正在消逝或刚刚成形的世界。"
+              : "A dance troupe crosses an ocean. A bride searches for her father before a typhoon. A filmmaker returns to Lhasa to reconstruct a childhood. Six films from the Chinese-speaking world trace the distance between the places we remember and the ones we return to."}
+          </p>
+        </header>
+        <h2 className="text-3xl md:text-5xl">{zh ? "放映时间与购票" : "Programme & tickets"}</h2>
+        <p className="my-5 font-sans">
+          {zh ? "慕尼黑当地时间 · 原声英文字幕 · 无映前广告，请准时入场。" : "Munich local time · Original audio with English subtitles · No ads before screenings. Please arrive on time."}
+        </p>
+        <div className="grid md:grid-cols-2 gap-x-12 gap-y-16">
+          {films.map(film => (
+            <section key={film.id} id={film.id} className={styles.film}>
+              <Image width={1440} height={896} src={`/assets/zwischenwelt/${film.id}.webp`} alt="" sizes="(min-width: 768px) 45vw, 100vw" />
+              <h3 className="text-3xl mt-5">
+                {zh ? film.titleZh : film.title} <span className="text-xl opacity-80">{zh ? film.title : film.titleZh}</span>
+              </h3>
+              <p className="font-sans text-sm mt-2">
+                {zh ? film.directorZh : film.director} · {film.year} · {film.minutes} {zh ? "分钟" : "min"}
+                {film.id === "linka" && (zh ? " · 德国首映" : " · German premiere")}
+              </p>
+              <p className="text-lg my-5 flex-1">{film[language]}</p>
+              {film.shows.map(show => (
+                <a className={styles.show} key={show.luma} href={`https://luma.com/${show.luma}`}>
+                  <time>{date.format(Date.UTC(2027, 0, show.day))} · {show.time}</time>
+                  <span>{show.venue}</span>
+                  <span>{zh ? "购票" : "Tickets"} ↗</span>
+                </a>
+              ))}
+            </section>
+          ))}
+        </div>
+      </Container>
     </div>
   );
 }
 
-export function SharedIndexPage({ targetLanguage }: { targetLanguage: "en" | "zh" }) {
-  const { language, setLanguage } = useLanguage();
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  // Set language when component mounts
+export function SharedIndexPage({ targetLanguage, programme = false }: { targetLanguage: Language; programme?: boolean }) {
+  const { setLanguage } = useLanguage();
   useEffect(() => {
     setLanguage(targetLanguage);
   }, [setLanguage, targetLanguage]);
 
-  useEffect(() => {
-    const fetchPosts = async () => {
-      setLoading(true);
-      try {
-        const response = await fetch(`/api/films?language=${targetLanguage}`);
-        if (response.ok) {
-          const fetchedPosts = await response.json();
-          setPosts(fetchedPosts);
-        } else {
-          console.error("Failed to fetch posts");
-          setPosts([]);
-        }
-      } catch (error) {
-        console.error("Error fetching posts:", error);
-        setPosts([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchPosts();
-  }, [targetLanguage]);
-
-  if (loading) {
-    return (
-      <main>
-        <Container>
-          <Intro />
-          <div className="text-center py-8">
-            <p className="text-lg text-gray-600 dark:text-gray-400">
-              {targetLanguage === "en" ? "Loading..." : "加载中..."}
-            </p>
-          </div>
-        </Container>
-      </main>
-    );
-  }
-
-  if (posts.length === 0) {
-    return (
-      <main>
-        <Container>
-          <Intro />
-          <div className="text-center py-8">
-            <p className="text-lg text-gray-600 dark:text-gray-400">
-              {targetLanguage === "en" ? "No posts available" : "暂无文章"}
-            </p>
-          </div>
-        </Container>
-      </main>
-    );
-  }
-
-  // Filter to get only hero posts
-  const heroPosts = posts.filter(post => post.isHero);
-
   return (
-    <main>
-      <Container>
-        <Intro />
-        {/* Hero Posts Carousel */}
-        {heroPosts.length > 0 && (
-          <div className="mb-16">
-            <HeroPostsCarousel posts={heroPosts} />
-          </div>
+    <>
+      <Intro />
+      <main lang={targetLanguage}>
+        {programme ? <Programme language={targetLanguage} /> : (
+          <>
+            <SeriesHero zh={targetLanguage === "zh"} />
+            <Container className="my-16 grid md:grid-cols-2 gap-16">
+              <QuestionnaireSection />
+              <FeedbackSection />
+            </Container>
+          </>
         )}
-        {/* Screening Table */}
-        <ScreeningTable />
-        
-        {/* Segmentation Line */}
-        <div className="my-16 w-full h-px bg-white/40"></div>
-        
-        {/* Survey and Feedback Sections */}
-        <div className="mb-16 grid grid-cols-1 md:grid-cols-2">
-          {/* Questionnaire Section */}
-          <div className="md:pr-32">
-            <QuestionnaireSection />
-          </div>
-          
-          {/* Mobile Divider */}
-          <div className="md:hidden my-16 w-full h-px bg-white/40"></div>
-          
-          {/* Feedback Section */}
-          
-            <FeedbackSection />
-        </div>
-      </Container>
+      </main>
       <Footer />
-    </main>
+    </>
   );
-} 
+}

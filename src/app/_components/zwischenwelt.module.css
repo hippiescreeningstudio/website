@@ -1,0 +1,157 @@
+.hero, .programme {
+  background: linear-gradient(#10192199, #191f23e6), url(/assets/zwischenwelt/forest.webp) center / cover;
+  color: #fff3df;
+  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: max(620px, 94svh);
+  display: flex;
+  align-items: center;
+  padding: 6rem 6vw 8rem;
+}
+
+.hero .still {
+  z-index: -2;
+  object-fit: cover;
+  width: 76% !important;
+  margin-left: auto;
+  mask-image: linear-gradient(to right, transparent, black 44%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#050c15a8, transparent 24%, transparent 60%, #090f17dd),
+    linear-gradient(90deg, #17242c55 30%, transparent 72%);
+}
+
+.copy {
+  width: min(52vw, 798px);
+  text-shadow: 0 1px 9px #1119;
+}
+
+.copy h1, .header h1 {
+  margin-inline: -2%;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding: .8rem 1.5rem;
+  font: 500 1rem system-ui, sans-serif;
+  text-shadow: none;
+  background: #f3e5cf;
+  color: #172028;
+}
+
+.cta:hover, .controls button:hover {
+  background: white;
+  color: black;
+}
+
+.controls {
+  position: absolute;
+  inset: auto 6vw 2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  align-items: center;
+  border-top: 1px solid #fff3df80;
+  padding-top: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.controls button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid;
+  border-radius: 50%;
+  font-size: 1.5rem;
+}
+
+.programme {
+  padding: 8rem 0 6rem;
+  background: linear-gradient(#10192199, #1a232a 100vh),
+    #1a232a url(/assets/zwischenwelt/forest.webp) center top / max(100%, 71vh) auto no-repeat;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  margin-bottom: 5rem;
+}
+
+.film {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 5rem;
+  border-bottom: 1px solid #fff3df80;
+}
+
+.film:target {
+  outline: 1px solid;
+  outline-offset: 10px;
+}
+
+.show {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr auto;
+  gap: .5rem;
+  align-items: center;
+  border-top: 1px solid #fff3df80;
+  padding: 1rem 0;
+  font: .95rem system-ui, sans-serif;
+}
+
+.show:hover {
+  background: #fff3df1a;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    align-items: flex-end;
+    min-height: max(680px, 95svh);
+    padding-top: 36vh;
+  }
+
+  .hero .still {
+    width: 100% !important;
+    height: 58% !important;
+    mask-image: linear-gradient(black 58%, transparent);
+  }
+
+  .copy {
+    width: 100%;
+  }
+
+  .controls {
+    justify-content: space-between;
+    font-size: 1rem;
+    gap: .5rem;
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .show {
+    grid-template-columns: 1fr auto;
+  }
+  .show span:last-child {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
