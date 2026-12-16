@@ -57,6 +57,12 @@ export const teamMembers = [
         photo: "/assets/team/Xuechen_Fan.jpg",
     },
     {
+        name: "Ziyi Guo",
+        nameZh: "子仪",
+        title: "Programs Coordinator",
+        photo: "/assets/team/Ziyi_Guo.jpg",
+    },
+    {
         name: "Gu Yin",
         nameZh: "Gu Yin",
         title: "Programs Coordinator",
